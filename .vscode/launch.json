@@ -1,0 +1,68 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend: FastAPI (Debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",
+        "--reload",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/.env",
+      "justMyCode": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Frontend: Next.js (Dev)",
+      "type": "node",
+      "request": "launch",
+      "windows": {
+        "runtimeExecutable": "npm.cmd"
+      },
+      "linux": {
+        "runtimeExecutable": "npm"
+      },
+      "osx": {
+        "runtimeExecutable": "npm"
+      },
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Backend: Pytest (Debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "-v"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "justMyCode": true,
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Crewboard: Full Stack (Backend + Frontend)",
+      "configurations": [
+        "Backend: FastAPI (Debug)",
+        "Frontend: Next.js (Dev)"
+      ],
+      "stopAll": true
+    }
+  ]
+}

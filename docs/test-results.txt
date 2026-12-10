@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.7.0 -- /tmp/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/crewboard/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_auth.py::test_register_creates_developer_and_hides_password PASSED [  5%]
+tests/test_auth.py::test_register_duplicate_email_conflicts PASSED       [ 10%]
+tests/test_auth.py::test_register_rejects_invalid_input PASSED           [ 15%]
+tests/test_auth.py::test_login_success_and_me PASSED                     [ 20%]
+tests/test_auth.py::test_login_wrong_password_is_401 PASSED              [ 25%]
+tests/test_auth.py::test_protected_routes_require_valid_token PASSED     [ 30%]
+tests/test_auth.py::test_disabled_user_cannot_use_existing_token PASSED  [ 35%]
+tests/test_projects_tasks.py::test_project_crud_search_and_filter PASSED [ 40%]
+tests/test_projects_tasks.py::test_project_validation PASSED             [ 45%]
+tests/test_projects_tasks.py::test_task_crud_and_activity_history PASSED [ 50%]
+tests/test_projects_tasks.py::test_task_assignment_rules PASSED          [ 55%]
+tests/test_projects_tasks.py::test_task_invalid_input PASSED             [ 60%]
+tests/test_projects_tasks.py::test_overdue_filter_search_sort_and_pagination PASSED [ 65%]
+tests/test_projects_tasks.py::test_comments_and_dashboard_statistics PASSED [ 70%]
+tests/test_rbac.py::test_only_admin_can_manage_users_and_projects PASSED [ 75%]
+tests/test_rbac.py::test_developer_cannot_read_another_developers_task_by_id PASSED [ 80%]
+tests/test_rbac.py::test_task_list_is_scoped_even_when_filters_are_tampered PASSED [ 85%]
+tests/test_rbac.py::test_project_manager_cannot_touch_other_managers_project PASSED [ 90%]
+tests/test_rbac.py::test_developer_status_rules PASSED                   [ 95%]
+tests/test_rbac.py::test_developer_cannot_edit_or_delete_tasks PASSED    [100%]
+
+============================== 20 passed in 1.22s ==============================

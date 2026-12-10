@@ -1,0 +1,183 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Crewboard: Start Full Stack",
+      "dependsOn": [
+        "Crewboard: Start Backend (FastAPI)",
+        "Crewboard: Start Frontend (Next.js)"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Crewboard: Start Backend (FastAPI)",
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}/backend/.venv/Scripts/python.exe"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/backend/.venv/bin/python"
+      },
+      "osx": {
+        "command": "${workspaceFolder}/backend/.venv/bin/python"
+      },
+      "args": [
+        "-m",
+        "uvicorn",
+        "app.main:app",
+        "--reload",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "isBackground": true,
+      "presentation": {
+        "group": "crewboard-servers",
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": {
+        "owner": "uvicorn",
+        "pattern": {
+          "regexp": "^(ERROR|WARNING):\\s+(.*)$",
+          "message": 2
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Started server process|Will watch for reloader",
+          "endsPattern": "Uvicorn running on|Application startup complete"
+        }
+      }
+    },
+    {
+      "label": "Crewboard: Start Frontend (Next.js)",
+      "type": "shell",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "linux": {
+        "command": "npm"
+      },
+      "osx": {
+        "command": "npm"
+      },
+      "args": [
+        "run",
+        "dev"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "presentation": {
+        "group": "crewboard-servers",
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": {
+        "owner": "next",
+        "pattern": {
+          "regexp": "^(.*):(\\d+):(\\d+)\\s+(error|warning)\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "next dev|Starting\\.\\.\\.",
+          "endsPattern": "Ready in"
+        }
+      }
+    },
+    {
+      "label": "Crewboard: Run Backend Tests (pytest)",
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}/backend/.venv/Scripts/python.exe"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/backend/.venv/bin/python"
+      },
+      "osx": {
+        "command": "${workspaceFolder}/backend/.venv/bin/python"
+      },
+      "args": [
+        "-m",
+        "pytest",
+        "-v"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Crewboard: Build Frontend (Next.js)",
+      "type": "shell",
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "linux": {
+        "command": "npm"
+      },
+      "osx": {
+        "command": "npm"
+      },
+      "args": [
+        "run",
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Crewboard: Seed Demo Data",
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}/backend/.venv/Scripts/python.exe"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/backend/.venv/bin/python"
+      },
+      "osx": {
+        "command": "${workspaceFolder}/backend/.venv/bin/python"
+      },
+      "args": [
+        "seed_demo.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
